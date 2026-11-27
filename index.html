@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0e11" />
+  <meta
+    name="description"
+    content="FLEXGOLD (FGC) token details, BNB Smart Chain contract, trading links, and community channels."
+  />
+  <title>FLEXGOLD (FGC) — Official Digital Asset</title>
+  <link rel="icon" type="image/png" href="./flexgold-fgc-logo.png" />
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0e11;
+      --card: #161a1e;
+      --gold: #f0b90b;
+      --gold-hover: #d8a609;
+      --text: #eaecef;
+      --muted: #848e9c;
+      --border: #2b3139;
+      --green: #2ebd85;
+      --error: #ff8585;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    header {
+      width: min(100% - 2rem, 1100px);
+      margin: 0 auto;
+      padding: 1.1rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: var(--gold);
+      font-size: 1.2rem;
+      font-weight: 750;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      object-fit: cover;
+      object-position: center;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .header-link,
+    .social-btn,
+    .action-btn {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+    }
+
+    .header-link {
+      padding: 0.5rem 0.85rem;
+      font-size: 0.9rem;
+    }
+
+    .header-link:hover,
+    .social-btn:hover,
+    .action-btn.secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    main {
+      width: min(100% - 2rem, 900px);
+      margin: 0 auto;
+      padding: 3rem 0;
+      flex: 1;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 0.8rem;
+      color: #fff;
+      font-size: clamp(2rem, 6vw, 2.7rem);
+      line-height: 1.2;
+    }
+
+    h1 span,
+    .card h2 {
+      color: var(--gold);
+    }
+
+    .subtitle {
+      max-width: 680px;
+      margin: 0 auto 1.5rem;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .trade-actions,
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.7rem;
+    }
+
+    .trade-actions {
+      margin: 0 auto 2.2rem;
+    }
+
+    .action-btn {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem 1.1rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .action-btn.primary {
+      border-color: var(--gold);
+      background: var(--gold);
+      color: #0b0e11;
+    }
+
+    .action-btn.primary:hover {
+      border-color: var(--gold-hover);
+      background: var(--gold-hover);
+    }
+
+    .action-btn.secondary,
+    .social-btn {
+      background: var(--card);
+    }
+
+    .card {
+      margin-bottom: 1.5rem;
+      padding: clamp(1.2rem, 4vw, 2rem);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--card);
+      text-align: left;
+    }
+
+    .card h2 {
+      margin: 0 0 0.7rem;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .card-description {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .metadata-table {
+      width: 100%;
+      margin-top: 1rem;
+      border: 1px solid var(--border);
+      border-collapse: collapse;
+      background: var(--bg);
+      text-align: left;
+    }
+
+    .metadata-table th,
+    .metadata-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      overflow-wrap: anywhere;
+    }
+
+    .metadata-table tr:last-child th,
+    .metadata-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .metadata-table th {
+      width: 34%;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+
+    .metadata-table td {
+      font-weight: 600;
+    }
+
+    .metadata-value,
+    .contract-address {
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    .metadata-value {
+      font-size: 0.9rem;
+    }
+
+    .copy-row {
+      margin-top: 0.85rem;
+    }
+
+    .copy-btn {
+      padding: 0.6rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .copy-btn:disabled {
+      cursor: wait;
+      opacity: 0.75;
+    }
+
+    .contract-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      margin-top: 1rem;
+      padding: 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg);
+    }
+
+    .contract-address {
+      min-width: 0;
+      font-size: 0.92rem;
+      overflow-wrap: anywhere;
+    }
+
+    .copy-status {
+      min-height: 1.4rem;
+      margin-top: 0.35rem;
+      color: var(--green);
+      font-size: 0.82rem;
+    }
+
+    .copy-status.error {
+      color: var(--error);
+    }
+
+    .highlights {
+      display: grid;
+      gap: 0.8rem;
+      margin-top: 1rem;
+      list-style: none;
+    }
+
+    .highlight-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.8rem;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg);
+    }
+
+    .highlight-number {
+      color: var(--gold);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .highlight-title {
+      margin-bottom: 0.15rem;
+      font-weight: 700;
+    }
+
+    .highlight-copy {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .tokenomics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .tokenomics-item {
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg);
+    }
+
+    .tokenomics-label {
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    .tokenomics-value {
+      margin-top: 0.3rem;
+      font-weight: 650;
+    }
+
+    .community-card {
+      text-align: center;
+    }
+
+    .socials {
+      margin-top: 1rem;
+    }
+
+    .social-btn {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 1rem;
+      font-size: 0.92rem;
+    }
+
+    .disclaimer {
+      margin-top: 1.2rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    footer {
+      padding: 1.4rem 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    footer p + p {
+      margin-top: 0.35rem;
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 700px) {
+      header {
+        width: min(100% - 1.25rem, 1100px);
+      }
+
+      main {
+        width: min(100% - 1.25rem, 900px);
+        padding: 2.5rem 0;
+      }
+
+      .trade-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .brand {
+        font-size: 1rem;
+      }
+
+      .brand-logo {
+        width: 36px;
+        height: 36px;
+      }
+
+      .header-link {
+        padding: 0.45rem 0.6rem;
+        font-size: 0.8rem;
+      }
+
+      .metadata-table th,
+      .metadata-table td {
+        padding: 0.75rem 0.65rem;
+      }
+
+      .metadata-table th {
+        width: 38%;
+      }
+
+      .contract-box {
+        align-items: stretch;
+      }
+
+      .contract-box .copy-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#" aria-label="FLEXGOLD home">
+      <img
+        class="brand-logo"
+        src="./flexgold-fgc-logo.png"
+        alt="FLEXGOLD FGC token logo"
+      />
+      <span>FLEXGOLD</span>
+    </a>
+
+    <a
+      class="header-link"
+      href="https://bscscan.com/token/0x994bf0272d750824b1075c3771e2c3b237b20000"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      View on BscScan ↗
+    </a>
+  </header>
+
+  <main>
+    <h1>Welcome to <span>FLEXGOLD</span></h1>
+
+    <p class="subtitle">
+      FLEXGOLD (FGC) is a digital asset on the BNB Smart Chain (BEP-20).
+      Review the contract details and verify all information before interacting
+      with the token.
+    </p>
+
+    <div class="trade-actions" aria-label="Trading and chart links">
+      <a
+        class="action-btn primary"
+        href="https://pancakeswap.finance/swap?outputCurrency=0x994bf0272d750824b1075c3771e2c3b237b20000"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Buy FGC on PancakeSwap ↗
+      </a>
+
+      <a
+        class="action-btn secondary"
+        href="https://dexscreener.com/bsc/0x994bf0272d750824b1075c3771e2c3b237b20000"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        View Chart on DexScreener ↗
+      </a>
+
+      <a
+        class="action-btn secondary"
+        href="https://bscscan.com/token/0x994bf0272d750824b1075c3771e2c3b237b20000"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        View Contract on BscScan ↗
+      </a>
+    </div>
+
+    <section class="card" aria-labelledby="token-details-heading">
+      <h2 id="token-details-heading">Token Details &amp; Wallet Import</h2>
+
+      <p class="card-description">
+        Use these details to manually import FGC into a compatible wallet,
+        such as MetaMask or Trust Wallet. Confirm the contract address before
+        importing.
+      </p>
+
+      <table class="metadata-table">
+        <tbody>
+          <tr>
+            <th scope="row">Network</th>
+            <td>BNB Smart Chain (BEP-20)</td>
+          </tr>
+          <tr>
+            <th scope="row">Chain ID</th>
+            <td>56</td>
+          </tr>
+          <tr>
+            <th scope="row">Token name</th>
+            <td>FLEXGOLD</td>
+          </tr>
+          <tr>
+            <th scope="row">Token symbol</th>
+            <td>FGC</td>
+          </tr>
+          <tr>
+            <th scope="row">Decimals</th>
+            <td>18</td>
+          </tr>
+          <tr>
+            <th scope="row">Contract</th>
+            <td class="metadata-value">0x994bf0272d750824b1075c3771e2c3b237b20000</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="copy-row">
+        <button class="copy-btn" id="copy-import-button" type="button">
+          Copy wallet import details
+        </button>
+        <p class="copy-status" id="import-copy-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="contract-box">
+        <span class="contract-address" id="contract-address">0x994bf0272d750824b1075c3771e2c3b237b20000</span>
+        <button class="copy-btn" id="copy-contract-button" type="button">
+          Copy contract address
+        </button>
+      </div>
+      <p class="copy-status" id="contract-copy-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-labelledby="highlights-heading">
+      <h2 id="highlights-heading">Token Highlights</h2>
+
+      <ul class="highlights">
+        <li class="highlight-item">
+          <span class="highlight-number" aria-hidden="true">01</span>
+          <div>
+            <div class="highlight-title">Standard BEP-20 Asset</div>
+            <p class="highlight-copy">
+              Built on the BNB Smart Chain (Chain ID 56) for peer-to-peer
+              transfers and compatibility with wallets and decentralized
+              exchanges that support BEP-20 tokens.
+            </p>
+          </div>
+        </li>
+
+        <li class="highlight-item">
+          <span class="highlight-number" aria-hidden="true">02</span>
+          <div>
+            <div class="highlight-title">Fixed Supply &amp; Zero Trade Tax</div>
+            <p class="highlight-copy">
+              Total supply: 1,000,000,000 FGC. Buy and sell tax: 0.00%.
+            </p>
+          </div>
+        </li>
+
+        <li class="highlight-item">
+          <span class="highlight-number" aria-hidden="true">03</span>
+          <div>
+            <div class="highlight-title">Ecosystem &amp; Community</div>
+            <p class="highlight-copy">
+              Connect with FLEXGOLD across X, Telegram, and OpenSea
+              (macenic.nft) for project announcements and digital collectibles.
+            </p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="tokenomics-heading">
+      <h2 id="tokenomics-heading">Supply &amp; Fee Information</h2>
+
+      <div class="tokenomics-grid">
+        <div class="tokenomics-item">
+          <div class="tokenomics-label">Total supply</div>
+          <div class="tokenomics-value">1,000,000,000 FLEXGOLD (FGC)</div>
+        </div>
+
+        <div class="tokenomics-item">
+          <div class="tokenomics-label">Buy / sell tax</div>
+          <div class="tokenomics-value">0.00%</div>
+        </div>
+
+        <div class="tokenomics-item">
+          <div class="tokenomics-label">Creator fee</div>
+          <div class="tokenomics-value">1.00%</div>
+        </div>
+      </div>
+
+      <p class="disclaimer">
+        The stated creator fee is separate from the stated buy/sell tax.
+        Confirm the fee’s terms and how it is applied before publishing.
+      </p>
+    </section>
+
+    <section class="card community-card" aria-labelledby="community-heading">
+      <h2 id="community-heading">Official Community &amp; Channels</h2>
+
+      <nav class="socials" aria-label="FLEXGOLD social channels">
+        <a
+          class="social-btn"
+          href="https://x.com/ompanza13127"
+          target="_blank"
+          rel="noopener noreferrer"
+        >X (Twitter)</a>
+
+        <a
+          class="social-btn"
+          href="https://t.me/Macenic2"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Telegram</a>
+
+        <a
+          class="social-btn"
+          href="https://www.reddit.com/u/macenic/s/o6vKv5whQh"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Reddit</a>
+
+        <a
+          class="social-btn"
+          href="https://www.instagram.com/mthiyane_mondl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Instagram</a>
+
+        <a
+          class="social-btn"
+          href="https://opensea.io/Macenic?os_ref=Macenic"
+          target="_blank"
+          rel="noopener noreferrer"
+        >OpenSea (macenic.nft)</a>
+      </nav>
+
+      <p class="disclaimer">
+        Digital assets can be volatile. This site is informational and is not
+        financial advice. Verify contract details, tokenomics, links, and
+        project claims independently.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 FLEXGOLD. All rights reserved.</p>
+    <p>
+      Official Contact:
+      <a href="mailto:admin@flexgold.co.za">admin@flexgold.co.za</a>
+    </p>
+  </footer>
+
+  <script>
+    const CONTRACT_ADDRESS = "0x994bf0272d750824b1075c3771e2c3b237b20000";
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return;
+        } catch {
+          // Try the compatibility fallback below.
+        }
+      }
+
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.readOnly = true;
+      textArea.setAttribute("aria-hidden", "true");
+      textArea.style.position = "fixed";
+      textArea.style.left = "-9999px";
+      textArea.style.top = "0";
+      textArea.style.opacity = "0";
+
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      textArea.setSelectionRange(0, textArea.value.length);
+
+      let copied = false;
+
+      try {
+        copied = document.execCommand("copy");
+      } catch {
+        copied = false;
+      } finally {
+        document.body.removeChild(textArea);
+      }
+
+      if (!copied) {
+        throw new Error("Clipboard access is unavailable.");
+      }
+    }
+
+    function showCopyStatus(elementId, message, isError = false) {
+      const status = document.getElementById(elementId);
+      status.textContent = message;
+      status.classList.toggle("error", isError);
+    }
+
+    document
+      .getElementById("copy-contract-button")
+      .addEventListener("click", async (event) => {
+        const button = event.currentTarget;
+        button.disabled = true;
+
+        try {
+          await copyText(CONTRACT_ADDRESS);
+          button.textContent = "Copied!";
+          showCopyStatus("contract-copy-status", "Contract address copied.");
+        } catch {
+          button.textContent = "Copy failed";
+          showCopyStatus(
+            "contract-copy-status",
+            "Copy failed. Please select and copy the address manually.",
+            true
+          );
+        }
+
+        window.setTimeout(() => {
+          button.textContent = "Copy contract address";
+          button.disabled = false;
+        }, 2200);
+      });
+
+    document
+      .getElementById("copy-import-button")
+      .addEventListener("click", async (event) => {
+        const button = event.currentTarget;
+        button.disabled = true;
+
+        const importDetails = [
+          "Network: BNB Smart Chain (BEP-20)",
+          "Chain ID: 56",
+          "Token name: FLEXGOLD",
+          "Token symbol: FGC",
+          "Decimals: 18",
+          "Contract: " + CONTRACT_ADDRESS
+        ].join("\n");
+
+        try {
+          await copyText(importDetails);
+          button.textContent = "Details copied!";
+          showCopyStatus(
+            "import-copy-status",
+            "Wallet import details copied to your clipboard."
+          );
+        } catch {
+          button.textContent = "Copy failed";
+          showCopyStatus(
+            "import-copy-status",
+            "Copy failed. Please copy the details manually from the table.",
+            true
+          );
+        }
+
+        window.setTimeout(() => {
+          button.textContent = "Copy wallet import details";
+          button.disabled = false;
+        }, 2200);
+      });
+  </script>
+</body>
+</html>
